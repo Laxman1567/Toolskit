@@ -1,0 +1,229 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+:root {
+  --tk-accent: #34f587;
+  --tk-accent-hover: #25de76;
+  --tk-accent-text: #0b0e11;
+  --tk-accent-ink: #0f8a48;
+  --tk-glow-1: rgba(52, 245, 135, 0.17);
+  --tk-glow-2: rgba(255, 107, 138, 0.1);
+}
+
+:root[data-accent="emerald"] {
+  --tk-accent: #34f587;
+  --tk-accent-hover: #25de76;
+  --tk-accent-text: #0b0e11;
+  --tk-accent-ink: #0f8a48;
+  --tk-glow-1: rgba(52, 245, 135, 0.18);
+  --tk-glow-2: rgba(139, 92, 246, 0.1);
+}
+
+:root[data-accent="cyan"] {
+  --tk-accent: #38e1ff;
+  --tk-accent-hover: #1fd1f2;
+  --tk-accent-text: #081318;
+  --tk-accent-ink: #0369a1;
+  --tk-glow-1: rgba(56, 225, 255, 0.18);
+  --tk-glow-2: rgba(52, 245, 135, 0.1);
+}
+
+:root[data-accent="amber"] {
+  --tk-accent: #ffbf3c;
+  --tk-accent-hover: #f5ae1d;
+  --tk-accent-text: #151006;
+  --tk-accent-ink: #a16207;
+  --tk-glow-1: rgba(255, 191, 60, 0.18);
+  --tk-glow-2: rgba(255, 93, 108, 0.1);
+}
+
+:root[data-accent="violet"] {
+  --tk-accent: #c084fc;
+  --tk-accent-hover: #a855f7;
+  --tk-accent-text: #12091b;
+  --tk-accent-ink: #7e22ce;
+  --tk-glow-1: rgba(192, 132, 252, 0.18);
+  --tk-glow-2: rgba(56, 189, 248, 0.1);
+}
+
+:root[data-accent="coral"] {
+  --tk-accent: #ff6b6b;
+  --tk-accent-hover: #f25252;
+  --tk-accent-text: #180808;
+  --tk-accent-ink: #b91c1c;
+  --tk-glow-1: rgba(255, 107, 107, 0.18);
+  --tk-glow-2: rgba(255, 191, 60, 0.1);
+}
+
+.dark {
+  --tk-accent-ink: var(--tk-accent);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Signature dotted grid + soft emerald/coral top ambient glow inspired by attached image */
+.tk-bg-dots {
+  background-image:
+    radial-gradient(ellipse 68% 46% at 12% 0%, var(--tk-glow-1) 0%, transparent 65%),
+    radial-gradient(ellipse 52% 40% at 92% 4%, var(--tk-glow-2) 0%, transparent 62%),
+    radial-gradient(circle, rgba(255, 255, 255, 0.1) 1.15px, transparent 1.15px);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+}
+
+html:not(.dark) .tk-bg-dots {
+  background-image:
+    radial-gradient(ellipse 68% 46% at 12% 0%, var(--tk-glow-1) 0%, transparent 65%),
+    radial-gradient(ellipse 52% 40% at 92% 4%, var(--tk-glow-2) 0%, transparent 62%),
+    radial-gradient(circle, rgba(17, 19, 24, 0.1) 1.15px, transparent 1.15px);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+}
+
+.tk-bg-plain {
+  background-image:
+    radial-gradient(ellipse 68% 46% at 12% 0%, var(--tk-glow-1) 0%, transparent 65%),
+    radial-gradient(ellipse 52% 40% at 92% 4%, var(--tk-glow-2) 0%, transparent 62%);
+}
+
+/* Tactile offset highlight badge for hero count */
+.tk-hero-stamp {
+  display: inline-block;
+  background-color: var(--tk-accent);
+  color: var(--tk-accent-text);
+  border: 2px solid #090a0d;
+  box-shadow: 4px 4px 0 #090a0d;
+  transform: rotate(-1.5deg);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tk-hero-stamp:hover {
+  transform: rotate(0deg) translate(-1px, -1px);
+  box-shadow: 6px 6px 0 #090a0d;
+}
+
+/* Crisp hover lift for tactile cards */
+.tk-stat-card {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
+}
+
+.tk-stat-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 rgba(9, 10, 13, 0.85);
+}
+
+html:not(.dark) .tk-stat-card:hover {
+  box-shadow: 5px 5px 0 rgba(17, 19, 24, 0.22);
+}
+
+.tk-tool-card {
+  transition: transform 170ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 170ms cubic-bezier(0.16, 1, 0.3, 1), border-color 170ms ease, background-color 170ms ease;
+}
+
+.tk-tool-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.55), 3px 3px 0 var(--card-accent, var(--tk-accent));
+  border-color: var(--card-accent, var(--tk-accent));
+}
+
+html:not(.dark) .tk-tool-card:hover {
+  box-shadow: 0 10px 20px -12px rgba(17, 19, 24, 0.18), 3px 3px 0 var(--card-accent, var(--tk-accent));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Shared reusable form control styling */
+.lk-input {
+  @apply w-full rounded-lg border border-[#d6dbd8] dark:border-[#2a2e38] bg-white dark:bg-[#191b22] px-3 py-2 text-sm text-[#111318] dark:text-[#f1f3f5] placeholder:text-[#6b7280] dark:placeholder:text-[#7c8496] focus:outline-none transition-colors;
+}
+
+.lk-input:focus-visible {
+  border-color: var(--tk-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tk-accent) 22%, transparent);
+}
+
+.lk-textarea {
+  @apply w-full rounded-lg border border-[#d6dbd8] dark:border-[#2a2e38] bg-white dark:bg-[#191b22] px-3.5 py-3 text-sm text-[#111318] dark:text-[#f1f3f5] placeholder:text-[#6b7280] dark:placeholder:text-[#7c8496] focus:outline-none transition-colors resize-y;
+}
+
+.lk-textarea:focus-visible {
+  border-color: var(--tk-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tk-accent) 22%, transparent);
+}
+
+.lk-btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold active:scale-[0.98] transition-all whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none;
+  background-color: var(--tk-accent);
+  color: var(--tk-accent-text);
+  border: 1px solid rgba(9, 10, 13, 0.4);
+}
+
+.lk-btn-primary:hover:not(:disabled) {
+  background-color: var(--tk-accent-hover);
+  box-shadow: 0 4px 16px -4px color-mix(in srgb, var(--tk-accent) 55%, transparent);
+  transform: translateY(-1px);
+}
+
+.lk-btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#d6dbd8] dark:border-[#2a2e38] bg-white dark:bg-[#1a1c24] px-3.5 py-2 text-sm font-medium text-[#111318] dark:text-[#e9edf2] hover:bg-[#edf1ee] dark:hover:bg-[#232631] hover:border-[#b7c0ba] dark:hover:border-[#3d4352] transition-all whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none;
+}
+
+.lk-label {
+  @apply block text-xs font-medium text-[#525866] dark:text-[#9aa3b2] mb-1.5;
+}
+
+.lk-panel {
+  @apply rounded-xl border border-[#dce1de] dark:border-[#262a34] bg-white/95 dark:bg-[#1a1c23]/95;
+}
+
+/* Clean thin scrollbars for independent left/right panes */
+.tk-subtle-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(140, 150, 165, 0.35) transparent;
+}
+
+.tk-subtle-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.tk-subtle-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tk-subtle-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(140, 150, 165, 0.32);
+  border-radius: 9999px;
+}
+
+.tk-subtle-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--tk-accent) 65%, transparent);
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ToolsKit — 839 Private Browser Tools",
+  "description": "Privacy-first browser utility suite across PDF, Image, Data, Design, Media, Business, Money, Math & Science, Everyday, and Developer categories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
