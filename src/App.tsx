@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   ChevronDown,
+  Coffee,
   Globe,
   Moon,
   Search,
@@ -1037,7 +1038,16 @@ export default function App() {
             <span aria-hidden="true">·</span>
             <span>{TOOLS.length} tools across 10 categories · {BUILT_IN_TOOL_IDS.length} live locally</span>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="https://buymeacoffee.com/vechalapuly"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-[#0b0e11] bg-[#ffdd00] hover:bg-[#f5d300] text-[#0b0e11] px-4 py-1.5 text-xs font-extrabold shadow-[2px_2px_0_#0b0e11] hover:shadow-[4px_4px_0_#0b0e11] hover:-translate-y-0.5 active:translate-y-0 transition-all"
+            >
+              <Coffee className="h-3.5 w-3.5 stroke-[2.5]" />
+              <span>Buy Me a Coffee</span>
+            </a>
             <a
               href={X_PROFILE_URL}
               target="_blank"
