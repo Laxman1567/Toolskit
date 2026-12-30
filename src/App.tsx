@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   ChevronDown,
   Coffee,
+  Eye,
   Globe,
   Moon,
   Search,
@@ -34,6 +35,8 @@ const STORAGE_RECENTS = 'toolskit_recents_v1';
 const STORAGE_THEME = 'toolskit_theme_v1';
 const STORAGE_LANG = 'toolskit_lang_v1';
 const STORAGE_SETTINGS = 'toolskit_settings_v1';
+const STORAGE_VISITS = 'toolskit_visit_count_v1';
+const SESSION_VISITED = 'toolskit_session_visited_v1';
 const CATALOG_PAGE_SIZE = 48;
 const X_PROFILE_URL = 'https://x.com/_Nachindhaa';
 
@@ -127,12 +130,30 @@ export default function App() {
   const [catalogPage, setCatalogPage] = useState(1);
   const [favorites, setFavorites] = useState<string[]>(() => loadStringArray(STORAGE_FAVS));
   const [recents, setRecents] = useState<string[]>(() => loadStringArray(STORAGE_RECENTS));
+  const [visitCount, setVisitCount] = useState<number>(1);
   const searchRef = useRef<HTMLInputElement>(null);
   const langBoxRef = useRef<HTMLDivElement>(null);
   const workspaceRef = useRef<HTMLDivElement>(null);
   const resultsPaneRef = useRef<HTMLElement>(null);
 
   const t = TRANSLATIONS[lang];
+
+  useEffect(() => {
+    try {
+      const saved = Number(localStorage.getItem(STORAGE_VISITS) || '0');
+      const base = Number.isFinite(saved) && saved >= 0 ? Math.floor(saved) : 0;
+      if (!sessionStorage.getItem(SESSION_VISITED)) {
+        const next = base + 1;
+        localStorage.setItem(STORAGE_VISITS, String(next));
+        sessionStorage.setItem(SESSION_VISITED, '1');
+        setVisitCount(next);
+      } else {
+        setVisitCount(Math.max(1, base));
+      }
+    } catch {
+      setVisitCount(1);
+    }
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -439,6 +460,16 @@ export default function App() {
             >
               <Settings className="h-4 w-4" />
             </button>
+
+            {/* Visit Counter */}
+            <div
+              title={`${visitCount.toLocaleString()} ${visitCount === 1 ? 'visit' : 'visits'} recorded in this browser`}
+              aria-label={`${visitCount.toLocaleString()} visits`}
+              className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-[#d6dbd8] dark:border-[#2a2e38] bg-white/90 dark:bg-[#1a1c24] text-xs font-mono font-semibold tabular-nums text-[#111318] dark:text-[#e9edf2] whitespace-nowrap shrink-0"
+            >
+              <Eye className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--tk-accent-ink)' }} />
+              <span>{visitCount.toLocaleString()}</span>
+            </div>
 
             {/* X Account Link */}
             <a
