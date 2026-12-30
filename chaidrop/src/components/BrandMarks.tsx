@@ -8,9 +8,6 @@ export function XLogoIcon({ className = 'h-4 w-4' }: { className?: string }) {
   );
 }
 
-/**
- * Compact square ChaiDrop brand mark for the Support page header.
- */
 export function ChaiDropLogo({ className = 'h-9 w-9' }: { className?: string }) {
   return (
     <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
@@ -38,47 +35,40 @@ export function ChaiDropLogo({ className = 'h-9 w-9' }: { className?: string }) 
   );
 }
 
-/**
- * Unique geometric crest rendered on the right-hand panel of the Login / Sign Up view.
- */
-export function ToolsKitUniqueEmblem({ className = 'h-48 w-48' }: { className?: string }) {
+export function ChaiDropUniqueEmblem({ className = 'h-48 w-48' }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 220 220"
       className={className}
       fill="none"
-      aria-label="ToolsKit unique brand emblem"
+      aria-label="ChaiDrop unique brand emblem"
     >
       <defs>
-        <linearGradient id="tk-emblem-a" x1="20" y1="20" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+        <linearGradient id="cd-emblem-a" x1="20" y1="20" x2="200" y2="200" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#34f587" />
           <stop offset="52%" stopColor="#38bdf8" />
           <stop offset="100%" stopColor="#818cf8" />
         </linearGradient>
-        <linearGradient id="tk-emblem-b" x1="185" y1="30" x2="35" y2="195" gradientUnits="userSpaceOnUse">
+        <linearGradient id="cd-emblem-b" x1="185" y1="30" x2="35" y2="195" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#f8fafc" stopOpacity="0.95" />
           <stop offset="100%" stopColor="#94a3b8" stopOpacity="0.35" />
         </linearGradient>
-        <radialGradient id="tk-emblem-glow" cx="50%" cy="50%" r="50%">
+        <radialGradient id="cd-emblem-glow" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.36" />
           <stop offset="100%" stopColor="#0f172a" stopOpacity="0" />
         </radialGradient>
       </defs>
 
-      <circle cx="110" cy="110" r="102" fill="url(#tk-emblem-glow)" />
-
-      {/* Outer orbital ring */}
+      <circle cx="110" cy="110" r="102" fill="url(#cd-emblem-glow)" />
       <circle
         cx="110"
         cy="110"
         r="88"
-        stroke="url(#tk-emblem-a)"
+        stroke="url(#cd-emblem-a)"
         strokeOpacity="0.4"
         strokeWidth="1.5"
         strokeDasharray="6 8"
       />
-
-      {/* Tilted diamond frame */}
       <rect
         x="48"
         y="48"
@@ -88,11 +78,9 @@ export function ToolsKitUniqueEmblem({ className = 'h-48 w-48' }: { className?: 
         transform="rotate(45 110 110)"
         fill="#0f172a"
         fillOpacity="0.86"
-        stroke="url(#tk-emblem-a)"
+        stroke="url(#cd-emblem-a)"
         strokeWidth="3"
       />
-
-      {/* Inner hexagonal facet */}
       <polygon
         points="110,46 165,78 165,142 110,174 55,142 55,78"
         fill="#132238"
@@ -100,26 +88,23 @@ export function ToolsKitUniqueEmblem({ className = 'h-48 w-48' }: { className?: 
         strokeOpacity="0.45"
         strokeWidth="1.8"
       />
-
-      {/* Stylized T + wrench/spark geometry */}
       <path
-        d="M78 85h64M110 85v58"
-        stroke="url(#tk-emblem-a)"
-        strokeWidth="13"
+        d="M78 96h52v28a20 20 0 0 1-20 20H98a20 20 0 0 1-20-20V96Z"
+        fill="url(#cd-emblem-a)"
+      />
+      <path
+        d="M130 103h10a10 10 0 0 1 0 20h-10"
+        stroke="url(#cd-emblem-b)"
+        strokeWidth="7"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
-        d="M78 85h64M110 85v58"
-        stroke="url(#tk-emblem-b)"
-        strokeWidth="3.2"
+        d="M95 82c0-7 5-8 5-14M114 82c0-7 5-8 5-14"
+        stroke="#7dd3fc"
+        strokeWidth="4.5"
         strokeLinecap="round"
-        strokeLinejoin="round"
       />
-
-      {/* Precision orbiting nodes */}
-      <circle cx="148" cy="134" r="11" fill="#34f587" stroke="#0f172a" strokeWidth="3.5" />
-      <circle cx="72" cy="134" r="8" fill="#38bdf8" stroke="#0f172a" strokeWidth="3" />
       <circle cx="110" cy="30" r="5" fill="#fbbf24" />
       <circle cx="190" cy="110" r="4" fill="#34f587" />
       <circle cx="30" cy="110" r="4" fill="#818cf8" />

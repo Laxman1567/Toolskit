@@ -16,59 +16,6 @@ export const LANGUAGES: LangOption[] = [
   { code: 'ja', label: 'Japanese', native: '日本語' },
 ];
 
-export interface WorldLangOption {
-  code: string;
-  label: string;
-  native: string;
-  coreCode?: LangCode;
-}
-
-export const WORLD_LANGUAGES: WorldLangOption[] = [
-  { code: 'en', label: 'English', native: 'English', coreCode: 'en' },
-  { code: 'te', label: 'Telugu', native: 'తెలుగు', coreCode: 'te' },
-  { code: 'hi', label: 'Hindi', native: 'हिन्दी', coreCode: 'hi' },
-  { code: 'ta', label: 'Tamil', native: 'தமிழ்' },
-  { code: 'kn', label: 'Kannada', native: 'ಕನ್ನಡ' },
-  { code: 'ml', label: 'Malayalam', native: 'മലയാളം' },
-  { code: 'bn', label: 'Bengali', native: 'বাংলা' },
-  { code: 'mr', label: 'Marathi', native: 'मराठी' },
-  { code: 'gu', label: 'Gujarati', native: 'ગુજરાતી' },
-  { code: 'pa', label: 'Punjabi', native: 'ਪੰਜਾਬੀ' },
-  { code: 'or', label: 'Odia', native: 'ଓଡ଼ିଆ' },
-  { code: 'ur', label: 'Urdu', native: 'اردو' },
-  { code: 'es', label: 'Spanish', native: 'Español', coreCode: 'es' },
-  { code: 'fr', label: 'French', native: 'Français', coreCode: 'fr' },
-  { code: 'de', label: 'German', native: 'Deutsch', coreCode: 'de' },
-  { code: 'it', label: 'Italian', native: 'Italiano' },
-  { code: 'pt', label: 'Portuguese', native: 'Português' },
-  { code: 'nl', label: 'Dutch', native: 'Nederlands' },
-  { code: 'ru', label: 'Russian', native: 'Русский' },
-  { code: 'ar', label: 'Arabic', native: 'العربية' },
-  { code: 'fa', label: 'Persian', native: 'فارسی' },
-  { code: 'tr', label: 'Turkish', native: 'Türkçe' },
-  { code: 'pl', label: 'Polish', native: 'Polski' },
-  { code: 'uk', label: 'Ukrainian', native: 'Українська' },
-  { code: 'sv', label: 'Swedish', native: 'Svenska' },
-  { code: 'no', label: 'Norwegian', native: 'Norsk' },
-  { code: 'da', label: 'Danish', native: 'Dansk' },
-  { code: 'fi', label: 'Finnish', native: 'Suomi' },
-  { code: 'el', label: 'Greek', native: 'Ελληνικά' },
-  { code: 'cs', label: 'Czech', native: 'Čeština' },
-  { code: 'ro', label: 'Romanian', native: 'Română' },
-  { code: 'hu', label: 'Hungarian', native: 'Magyar' },
-  { code: 'he', label: 'Hebrew', native: 'עברית' },
-  { code: 'zh-CN', label: 'Chinese (Simplified)', native: '简体中文' },
-  { code: 'zh-TW', label: 'Chinese (Traditional)', native: '繁體中文' },
-  { code: 'ja', label: 'Japanese', native: '日本語', coreCode: 'ja' },
-  { code: 'ko', label: 'Korean', native: '한국어' },
-  { code: 'id', label: 'Indonesian', native: 'Bahasa Indonesia' },
-  { code: 'ms', label: 'Malay', native: 'Bahasa Melayu' },
-  { code: 'vi', label: 'Vietnamese', native: 'Tiếng Việt' },
-  { code: 'th', label: 'Thai', native: 'ไทย' },
-  { code: 'fil', label: 'Filipino', native: 'Filipino' },
-  { code: 'sw', label: 'Swahili', native: 'Kiswahili' },
-];
-
 export interface UiStrings {
   navCatalog: string;
   navLive: string;

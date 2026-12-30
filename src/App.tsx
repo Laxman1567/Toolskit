@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   ChevronDown,
-  Coffee,
   Globe,
   Moon,
   Search,
@@ -25,8 +24,6 @@ import { ToolView } from './components/ToolView';
 import { LinkIndexView } from './components/LinkIndexView';
 import { GroupLogo, ToolLogo } from './components/ToolIcon';
 import { SettingsModal, type AppSettings } from './components/SettingsModal';
-import { SupportPage } from './components/SupportPage';
-import { XLogoIcon } from './components/BrandMarks';
 import { LANGUAGES, TRANSLATIONS, type LangCode } from './i18n';
 
 type ViewMode = 'catalog' | 'live' | 'links' | 'favorites';
@@ -64,6 +61,14 @@ function loadSettings(): AppSettings {
   } catch {
     return DEFAULT_SETTINGS;
   }
+}
+
+function XLogoIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
 }
 
 function ToolsKitLogo() {
@@ -312,25 +317,6 @@ export default function App() {
     .filter(Boolean);
 
   const currentLang = LANGUAGES.find((l) => l.code === lang) || LANGUAGES[0];
-
-  const isSupportRoute = useMemo(() => {
-    try {
-      return new URLSearchParams(window.location.search).get('view') === 'support';
-    } catch {
-      return false;
-    }
-  }, []);
-
-  if (isSupportRoute) {
-    return (
-      <SupportPage
-        dark={dark}
-        onToggleDark={() => setDark((d) => !d)}
-        lang={lang}
-        onSelectCoreLang={setLang}
-      />
-    );
-  }
 
   return (
     <div
@@ -1051,16 +1037,7 @@ export default function App() {
             <span aria-hidden="true">·</span>
             <span>{TOOLS.length} tools across 10 categories · {BUILT_IN_TOOL_IDS.length} live locally</span>
           </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <a
-              href="?view=support"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border-2 border-[#0b0e11] bg-[#ffdd57] hover:bg-[#ffd42e] text-[#0b0e11] px-4 py-1.5 text-xs font-extrabold shadow-[2px_2px_0_#0b0e11] hover:shadow-[4px_4px_0_#0b0e11] hover:-translate-y-0.5 active:translate-y-0 transition-all"
-            >
-              <Coffee className="h-3.5 w-3.5 stroke-[2.5]" />
-              <span>ChaiDrop · Support @_Nachindhaa</span>
-            </a>
+          <div className="flex items-center gap-4">
             <a
               href={X_PROFILE_URL}
               target="_blank"

@@ -14,15 +14,15 @@ import {
   UserPlus,
   X,
 } from 'lucide-react';
-import { WORLD_LANGUAGES, type LangCode } from '../i18n';
+import { WORLD_LANGUAGES } from '../languages';
 import { ChaiDropLogo, XLogoIcon } from './BrandMarks';
 import { AuthModal, loadAuthUser, type LocalAuthUser } from './AuthModal';
 
 const X_PROFILE_URL = 'https://x.com/_Nachindhaa';
 const CREATOR_HANDLE = '@_Nachindhaa';
-const STORAGE_SUPPORTERS = 'toolskit_supporters_v1';
-const STORAGE_REPORTS = 'toolskit_reports_v1';
-const STORAGE_SUPPORT_LANG = 'toolskit_world_lang_v1';
+const STORAGE_SUPPORTERS = 'chaidrop_supporters_v1';
+const STORAGE_REPORTS = 'chaidrop_reports_v1';
+const STORAGE_SUPPORT_LANG = 'chaidrop_lang_v1';
 
 interface SupporterEntry {
   id: string;
@@ -73,11 +73,9 @@ function formatTimeAgo(iso: string): string {
 interface SupportPageProps {
   dark: boolean;
   onToggleDark: () => void;
-  lang: LangCode;
-  onSelectCoreLang: (lang: LangCode) => void;
 }
 
-export function SupportPage({ dark, onToggleDark, lang, onSelectCoreLang }: SupportPageProps) {
+export function SupportPage({ dark, onToggleDark }: SupportPageProps) {
   const [supporters, setSupporters] = useState<SupporterEntry[]>(loadSupporters);
   const [currencyCode, setCurrencyCode] = useState('INR');
   const [amountInput, setAmountInput] = useState('');
@@ -88,12 +86,11 @@ export function SupportPage({ dark, onToggleDark, lang, onSelectCoreLang }: Supp
   const [formError, setFormError] = useState('');
   const [thankYouBanner, setThankYouBanner] = useState('');
 
-  // Bottom bar state: languages, three-dots menu, report modal, auth modal
   const [selectedWorldLang, setSelectedWorldLang] = useState<string>(() => {
     try {
-      return localStorage.getItem(STORAGE_SUPPORT_LANG) || lang || 'en';
+      return localStorage.getItem(STORAGE_SUPPORT_LANG) || 'en';
     } catch {
-      return lang || 'en';
+      return 'en';
     }
   });
   const [langMenuOpen, setLangMenuOpen] = useState(false);
@@ -140,7 +137,7 @@ export function SupportPage({ dark, onToggleDark, lang, onSelectCoreLang }: Supp
     e.preventDefault();
     const numeric = Number(amountInput.replace(/[^0-9.]/g, ''));
     if (!numeric || numeric <= 0) {
-      setFormError(`Please enter an amount or pick a quick preset above.`);
+      setFormError('Please enter an amount or pick a quick preset above.');
       return;
     }
 
@@ -173,9 +170,6 @@ export function SupportPage({ dark, onToggleDark, lang, onSelectCoreLang }: Supp
       // ignore
     }
     const found = WORLD_LANGUAGES.find((l) => l.code === code);
-    if (found?.coreCode) {
-      onSelectCoreLang(found.coreCode);
-    }
     setLangMenuOpen(false);
     showToast(`Language set to ${found?.label || code}`);
   };
@@ -232,7 +226,6 @@ export function SupportPage({ dark, onToggleDark, lang, onSelectCoreLang }: Supp
           : 'bg-gradient-to-b from-[#cbe2f2] via-[#dcebf6] to-[#e9f3fa] text-[#111827]'
       }`}
     >
-      {/* Top navigation bar inspired by attached screenshot */}
       <header
         className={`sticky top-0 z-30 border-b backdrop-blur-md ${
           dark
@@ -241,9 +234,8 @@ export function SupportPage({ dark, onToggleDark, lang, onSelectCoreLang }: Supp
         }`}
       >
         <div className="max-w-[1160px] mx-auto h-16 px-4 sm:px-6 flex items-center justify-between gap-4">
-          {/* Left brand + creator handle */}
           <a
-            href="?view=support"
+            href="#top"
             className="flex items-center gap-2.5 shrink-0 hover:opacity-90 transition-opacity"
           >
             <ChaiDropLogo className="h-9 w-9 rounded-lg shadow-sm" />
@@ -257,21 +249,21 @@ export function SupportPage({ dark, onToggleDark, lang, onSelectCoreLang }: Supp
             </div>
           </a>
 
-          {/* Center tabs */}
           <nav className="flex items-center gap-6 text-sm font-semibold">
             <span className="relative py-5 text-[#1d8ce8] dark:text-sky-400">
               Home
               <span className="absolute inset-x-0 bottom-0 h-[3px] rounded-full bg-[#1d8ce8] dark:bg-sky-400" />
             </span>
             <a
-              href={window.location.pathname}
+              href={X_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="py-5 text-[#334155] dark:text-[#cbd5e1] hover:text-[#1d8ce8] dark:hover:text-sky-300 transition-colors"
             >
-              ToolsKit
+              Follow on X
             </a>
           </nav>
 
-          {/* Right actions: Theme toggle + Login */}
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -293,10 +285,8 @@ export function SupportPage({ dark, onToggleDark, lang, onSelectCoreLang }: Supp
         </div>
       </header>
 
-      {/* Main two-column support layout matching screenshot */}
-      <main className="flex-1 w-full max-w-[1040px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <main id="top" className="flex-1 w-full max-w-[1040px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Left column: About creator & Recent supporters */}
           <section className="lg:col-span-6 rounded-3xl bg-white/95 dark:bg-[#141c2c]/95 border border-[#d6e4ef] dark:border-[#26334a] shadow-[0_18px_45px_-28px_rgba(15,23,42,0.3)] p-6 sm:p-8 space-y-6">
             <div className="space-y-4">
               <h1 className="font-display text-lg font-bold text-[#0f172a] dark:text-white">
@@ -373,7 +363,6 @@ export function SupportPage({ dark, onToggleDark, lang, onSelectCoreLang }: Supp
             </div>
           </section>
 
-          {/* Right column: Support form card matching screenshot */}
           <section className="lg:col-span-6 rounded-3xl bg-white/95 dark:bg-[#141c2c]/95 border border-[#d6e4ef] dark:border-[#26334a] shadow-[0_18px_45px_-28px_rgba(15,23,42,0.3)] p-6 sm:p-8 space-y-5">
             <h2 className="font-display text-2xl font-bold tracking-tight text-[#0f172a] dark:text-white">
               Support {CREATOR_HANDLE}
@@ -387,7 +376,6 @@ export function SupportPage({ dark, onToggleDark, lang, onSelectCoreLang }: Supp
             )}
 
             <form onSubmit={handleSupportSubmit} className="space-y-4">
-              {/* Amount input + +900 / +2,500 / +4,500 presets */}
               <div className="rounded-2xl bg-[#f1f5f9] dark:bg-[#1b2538] border border-[#dfe8f0] dark:border-[#2b3a54] p-2.5 flex flex-wrap sm:flex-nowrap items-center gap-2 focus-within:ring-2 focus-within:ring-[#2196f3]/35 focus-within:border-[#2196f3]">
                 <select
                   value={currencyCode}
@@ -427,7 +415,6 @@ export function SupportPage({ dark, onToggleDark, lang, onSelectCoreLang }: Supp
                 </div>
               </div>
 
-              {/* Name or @social */}
               <input
                 type="text"
                 value={supporterName}
@@ -436,7 +423,6 @@ export function SupportPage({ dark, onToggleDark, lang, onSelectCoreLang }: Supp
                 className="w-full rounded-2xl bg-[#f1f5f9] dark:bg-[#1b2538] border border-[#dfe8f0] dark:border-[#2b3a54] px-4 py-3.5 text-sm text-[#0f172a] dark:text-white placeholder:text-[#64748b] dark:placeholder:text-[#7c8da6] focus:outline-none focus:ring-2 focus:ring-[#2196f3]/35 focus:border-[#2196f3]"
               />
 
-              {/* Message */}
               <textarea
                 rows={4}
                 value={message}
@@ -445,14 +431,13 @@ export function SupportPage({ dark, onToggleDark, lang, onSelectCoreLang }: Supp
                 className="w-full rounded-2xl bg-[#f1f5f9] dark:bg-[#1b2538] border border-[#dfe8f0] dark:border-[#2b3a54] px-4 py-3.5 text-sm text-[#0f172a] dark:text-white placeholder:text-[#64748b] dark:placeholder:text-[#7c8da6] focus:outline-none focus:ring-2 focus:ring-[#2196f3]/35 focus:border-[#2196f3] resize-none"
               />
 
-              {/* Make this monthly checkbox with help tooltip */}
               <div className="relative flex items-center gap-2.5">
                 <input
                   id="chai-monthly"
                   type="checkbox"
                   checked={monthly}
                   onChange={(e) => setMonthly(e.target.checked)}
-                  className="h-4.5 w-4.5 rounded border-[#94a3b8] accent-[#1d8ce8] cursor-pointer"
+                  className="h-4 w-4 rounded border-[#94a3b8] accent-[#1d8ce8] cursor-pointer"
                 />
                 <label
                   htmlFor="chai-monthly"
@@ -494,7 +479,6 @@ export function SupportPage({ dark, onToggleDark, lang, onSelectCoreLang }: Supp
         </div>
       </main>
 
-      {/* Bottom utility bar: All languages selector on left | Login + 3-dots (Follow, Share, Report) on right */}
       <footer
         className={`mt-auto border-t ${
           dark
@@ -503,7 +487,6 @@ export function SupportPage({ dark, onToggleDark, lang, onSelectCoreLang }: Supp
         } backdrop-blur-md`}
       >
         <div className="max-w-[1160px] mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-          {/* Left: Full world languages dropdown */}
           <div className="flex items-center gap-3">
             <div ref={langRef} className="relative">
               <button
@@ -545,11 +528,10 @@ export function SupportPage({ dark, onToggleDark, lang, onSelectCoreLang }: Supp
               )}
             </div>
             <span className="text-xs text-[#64748b] dark:text-[#94a3b8] hidden sm:inline">
-              ChaiDrop · Built with ToolsKit
+              ChaiDrop · Support {CREATOR_HANDLE}
             </span>
           </div>
 
-          {/* Right: Login button + Three dots (Follow, Share, Report) */}
           <div className="flex items-center gap-2.5">
             <button
               type="button"
@@ -608,7 +590,6 @@ export function SupportPage({ dark, onToggleDark, lang, onSelectCoreLang }: Supp
         </div>
       </footer>
 
-      {/* Report dialog */}
       {reportOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-sm p-4"
@@ -681,7 +662,6 @@ export function SupportPage({ dark, onToggleDark, lang, onSelectCoreLang }: Supp
         </div>
       )}
 
-      {/* Login / Sign Up Modal with unique right-side logo */}
       <AuthModal
         open={authOpen}
         onClose={() => setAuthOpen(false)}
@@ -689,7 +669,6 @@ export function SupportPage({ dark, onToggleDark, lang, onSelectCoreLang }: Supp
         onAuthChange={setUser}
       />
 
-      {/* Toast confirmation */}
       {toast && (
         <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 rounded-full bg-[#0f172a] dark:bg-white text-white dark:text-[#0f172a] px-4 py-2 text-xs font-semibold shadow-xl">
           {toast}

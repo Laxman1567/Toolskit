@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+}
+
+.tk-subtle-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(140, 150, 165, 0.35) transparent;
+}
+
+.tk-subtle-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.tk-subtle-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tk-subtle-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(140, 150, 165, 0.35);
+  border-radius: 9999px;
+}

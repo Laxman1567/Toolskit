@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff, Mail, Lock, User, X, CheckCircle2, LogOut } from 'lucide-react';
-import { ToolsKitUniqueEmblem, XLogoIcon } from './BrandMarks';
+import { ChaiDropUniqueEmblem, XLogoIcon } from './BrandMarks';
 
 export interface LocalAuthUser {
   name: string;
@@ -9,7 +9,7 @@ export interface LocalAuthUser {
   signedInAt: string;
 }
 
-export const STORAGE_AUTH_USER = 'toolskit_user_v1';
+export const STORAGE_AUTH_USER = 'chaidrop_user_v1';
 
 export function loadAuthUser(): LocalAuthUser | null {
   try {
@@ -170,7 +170,6 @@ export function AuthModal({
           <X className="h-4 w-4" />
         </button>
 
-        {/* Left column: Form or active account */}
         <div className="md:col-span-7 p-6 sm:p-9 flex flex-col justify-center">
           {user ? (
             <div className="space-y-5">
@@ -187,7 +186,7 @@ export function AuthModal({
                 </p>
               </div>
               <p className="text-xs leading-relaxed text-[#64748b] dark:text-[#94a3b8] rounded-xl bg-[#f4f7fb] dark:bg-[#1c2230] p-3.5 border border-[#e2e8f0] dark:border-[#293142]">
-                This profile is stored locally in your browser so you can preview logged-in states across ToolsKit and ChaiDrop without connecting external servers.
+                This profile is stored locally in your browser without connecting external servers.
               </p>
               <button
                 type="button"
@@ -206,12 +205,11 @@ export function AuthModal({
                 </h2>
                 <p className="text-sm text-[#64748b] dark:text-[#94a3b8] mt-1.5">
                   {mode === 'login'
-                    ? 'Sign in to ToolsKit & ChaiDrop using email or a social account.'
+                    ? 'Sign in to ChaiDrop using email or a social account.'
                     : 'Join in seconds to save your support notes and preferences.'}
                 </p>
               </div>
 
-              {/* Social buttons */}
               <div className="grid grid-cols-3 gap-2.5">
                 <button
                   type="button"
@@ -343,7 +341,6 @@ export function AuthModal({
           )}
         </div>
 
-        {/* Right column: Unique custom geometric ToolsKit logo showcase */}
         <div className="md:col-span-5 relative overflow-hidden bg-gradient-to-br from-[#0b1320] via-[#10203a] to-[#0a2a38] p-8 flex flex-col items-center justify-center text-center text-white min-h-[260px]">
           <div
             aria-hidden="true"
@@ -355,13 +352,13 @@ export function AuthModal({
             }}
           />
           <div className="relative z-10 flex flex-col items-center gap-4">
-            <ToolsKitUniqueEmblem className="h-44 w-44 drop-shadow-[0_18px_35px_rgba(56,189,248,0.28)]" />
+            <ChaiDropUniqueEmblem className="h-44 w-44 drop-shadow-[0_18px_35px_rgba(56,189,248,0.28)]" />
             <div className="space-y-1.5">
               <div className="font-display text-2xl font-bold tracking-tight">
-                ToolsKit
+                ChaiDrop
               </div>
               <p className="text-xs text-sky-200/80 max-w-[230px] leading-relaxed">
-                839 private browser utilities & creator hub built by @_Nachindhaa.
+                Support creator @_Nachindhaa and keep independent tools growing.
               </p>
             </div>
           </div>
